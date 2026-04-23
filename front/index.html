@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Сниффер</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0c0c0c;
+            font-family: 'Courier New', 'Fira Code', 'Cascadia Code', 'Segoe UI', monospace;
+            padding: 24px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .header, .card {
+            background: #0f0f0f;
+            border: 1px solid #1f9a2e;
+            border-radius: 12px;
+            box-shadow: 0 0 8px rgba(31, 154, 46, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        .header {
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            backdrop-filter: blur(2px);
+        }
+
+        h1 {
+            color: #2eff6e;
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+            text-shadow: 0 0 3px #1f9a2e;
+            font-weight: 500;
+            margin-bottom: 12px;
+            border-left: 4px solid #2eff6e;
+            padding-left: 16px;
+        }
+
+        .timestamp {
+            color: #5bc86a;
+            font-size: 0.85rem;
+            background: #1a1f1a;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-family: monospace;
+            border: 0.5px solid #2c9e3f;
+        }
+
+        .refresh-btn {
+            background: #0c0f0c;
+            border: 1.5px solid #2eff6e;
+            color: #2eff6e;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            font-size: 0.9rem;
+            padding: 8px 20px;
+            border-radius: 30px;
+            margin-top: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 0 3px rgba(46, 255, 110, 0.3);
+        }
+
+            .refresh-btn:hover {
+                background: #2eff6e;
+                color: #0c0f0c;
+                border-color: #6eff8e;
+                transform: scale(0.98);
+            }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+            margin-bottom: 28px;
+        }
+
+        .card {
+            padding: 18px 20px;
+            background: #0b0e0b;
+        }
+
+            .card h3 {
+                color: #8affa2;
+                font-size: 1.1rem;
+                letter-spacing: 0.5px;
+                margin-bottom: 16px;
+                border-bottom: 1px dashed #2c6e2c;
+                display: inline-block;
+                padding-bottom: 4px;
+                font-weight: 500;
+            }
+
+        .stat-value {
+            font-size: 2.6rem;
+            font-weight: bold;
+            color: #2eff6e;
+            font-family: 'Courier New', monospace;
+            word-break: break-word;
+            text-shadow: 0 0 2px #1f9a2e;
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 10px;
+            letter-spacing: 1px;
+        }
+
+        .stat-label {
+            color: #86b386;
+            font-size: 0.8rem;
+            margin-top: 8px;
+            font-family: monospace;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 10px 8px;
+            text-align: left;
+            border-bottom: 1px solid #2a482a;
+        }
+
+        th {
+            background: #0f170f;
+            color: #9bffb0;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            border-bottom: 2px solid #2eff6e;
+        }
+
+        td {
+            color: #bcf0c2;
+            border-bottom: 1px dotted #1e401e;
+        }
+
+        tr:hover td {
+            background: #131f13;
+            color: #e2ffe6;
+        }
+
+        td:first-child, th:first-child {
+            padding-left: 6px;
+        }
+
+        td:nth-child(2) {
+            font-size: 0.8rem;
+            color: #acf0b0;
+            font-family: monospace;
+        }
+
+        .card:last-of-type {
+            margin-top: 12px;
+        }
+
+        @media (max-width: 720px) {
+            body {
+                padding: 16px;
+            }
+
+            .stat-value {
+                font-size: 1.8rem;
+                padding: 2px 8px;
+            }
+
+            td, th {
+                font-size: 0.75rem;
+                padding: 6px 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Сетевой сниффер пакетов</h1>
+            <div class="timestamp" id="timestamp"> Последнее обновление: </div>
+            <button class="refresh-btn" onclick="fetchStats()">Обновить</button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="card">
+                <h3>Всего пакетов</h3>
+                <div class="stat-value" id="totalPackets">0</div>
+            </div>
+            <div class="card">
+                <h3>Всего байтов</h3>
+                <div class="stat-value" id="totalBytes">0</div>
+            </div>
+            <div class="card">
+                <h3>Время работы приложения</h3>
+                <div class="stat-value" id="uptime">0s</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Протоколы</h3>
+            <table id="protocolTable">
+                <thead>
+                    <tr><th>Протокол</th><th>Кол-во пакетов</th><th>Кол-во байт</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h3>Топ 10 IP</h3>
+            <table id="ipTable">
+                <thead>
+                    <tr><th>IP</th><th>Порт</th><th>Кол-во пакетов</th><th>Кол-во байт</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        async function fetchStats() {
+            try {
+                const response = await fetch('statistics.txt');
+                const data = await response.json();
+
+                if (data.start_time) {
+                    const currentTime = Math.floor(Date.now() / 1000);
+                    const uptimeSeconds = currentTime - data.start_time;
+
+                    let uptimeText = uptimeSeconds + 's';
+                    if (uptimeSeconds > 60) {
+                        const mins = Math.floor(uptimeSeconds / 60);
+                        const secs = uptimeSeconds % 60;
+                        uptimeText = `${mins}m ${secs}s`;
+                    }
+                    document.getElementById('uptime').textContent = uptimeText;
+                }
+
+                document.getElementById('totalPackets').textContent = data.total_packets || 0;
+                document.getElementById('totalBytes').textContent = data.total_bytes || 0;
+                document.getElementById('timestamp').textContent =
+                    'Последнее обновление: ' + new Date().toLocaleTimeString();
+
+                const protoBody = document.querySelector('#protocolTable tbody');
+                protoBody.innerHTML = '';
+                if (data.protocols) {
+                    for (const [proto, stats] of Object.entries(data.protocols)) {
+                        protoBody.innerHTML += `
+                            <tr>
+                                <td><span style="color:#b5ffcf;">${proto}</span></td>
+                                <td>${stats.packets}</td>
+                                <td>${stats.bytes}</td>
+                            </tr>
+                        `;
+                    }
+                } else {
+                    protoBody.innerHTML = '<tr><td colspan="3" style="color:#6e8f6e;">[no protocol data]</td></tr>';
+                }
+
+                const ipBody = document.querySelector('#ipTable tbody');
+                ipBody.innerHTML = '';
+                if (data.top_ips && Object.keys(data.top_ips).length > 0) {
+                    const sortedIps = Object.entries(data.top_ips).sort((a, b) => (b[1].packets || 0) - (a[1].packets || 0));
+                    for (const [ip, stats] of sortedIps) {
+                        let portsInfo = '';
+                        if (stats.ports && Object.keys(stats.ports).length > 0) {
+                            const portEntries = Object.entries(stats.ports);
+                            const shortPorts = portEntries.slice(0, 4);
+                            portsInfo = shortPorts.map(([port, pStats]) => `${port} (${pStats.packets})`).join(', ');
+                            if (portEntries.length > 4) portsInfo += ', …';
+                        } else {
+                            portsInfo = '—';
+                        }
+
+                        ipBody.innerHTML += `
+                            <tr>
+                                <td style="font-weight: 500; color:#b1ffb1;">${ip}</td>
+                                <td style="font-size: 0.78rem; font-family: monospace; word-break: break-word;">${portsInfo}</td>
+                                <td>${stats.packets || 0}</td>
+                                <td>${stats.bytes || 0}</td>
+                            </tr>
+                        `;
+                    }
+                } else {
+                    ipBody.innerHTML = '<tr><td colspan="4" style="color:#5c8a5c;">[no IP activity yet]</td></tr>';
+                }
+            } catch (e) {
+                console.error('terminal sniffer: fetch error', e);
+                const timestampDiv = document.getElementById('timestamp');
+                if (timestampDiv) timestampDiv.textContent = 'последнее обновление: error / offline';
+            }
+        }
+
+        fetchStats();
+        setInterval(fetchStats, 3000);
+    </script>
+</body>
+</html>
