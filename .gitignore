@@ -13,7 +13,6 @@ build*/
 *.lib
 
 network_analyzer
-sniffer
 *.out
 
 CMakeCache.txt
