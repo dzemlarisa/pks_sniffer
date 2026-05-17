@@ -1,0 +1,29 @@
+{
+    "protocols": {
+        "TCP": {
+            "bytes": 458,
+            "packets": 8
+        }
+    },
+    "start_time": 1779033921,
+    "timestamp": 1779033925,
+    "top_ips": {
+        "192.168.65.1": {
+            "bytes": 458,
+            "packets": 8,
+            "ports": {}
+        },
+        "192.168.65.7": {
+            "bytes": 916,
+            "packets": 16,
+            "ports": {
+                "2376_TCP": {
+                    "bytes": 458,
+                    "packets": 8
+                }
+            }
+        }
+    },
+    "total_bytes": 458,
+    "total_packets": 8
+}

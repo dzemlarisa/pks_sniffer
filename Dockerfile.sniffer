@@ -5,20 +5,21 @@ RUN apt-get update && apt-get install -y \
     cmake \
     make \
     libpcap-dev \
+    nlohmann-json3-dev \
+    libgtest-dev \
+    && cd /usr/src/gtest && cmake CMakeLists.txt && make && cp lib/*.a /usr/lib \
     && rm -rf /var/lib/apt/lists/*
-
-# Устанавливаем nlohmann-json из репозитория (самый надёжный способ)
-RUN apt-get update && apt-get install -y nlohmann-json3-dev
 
 WORKDIR /app
 
-# Копируем исходники
-COPY sniffer/ .
+COPY . .
 
-# Собираем проект
-RUN mkdir -p build && cd build && cmake .. && make
-
-# Создаём директорию для статистики
 RUN mkdir -p /front
+
+RUN rm -rf build && \
+    mkdir build && \
+    cd build && \
+    cmake .. -DBUILD_TESTS=ON && \
+    make
 
 CMD ["./build/network_analyzer", "any"]

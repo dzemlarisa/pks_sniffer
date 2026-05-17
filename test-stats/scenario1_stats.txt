@@ -1,0 +1,8 @@
+{
+    "protocols": {},
+    "start_time": 1779033878,
+    "timestamp": 1779033883,
+    "top_ips": {},
+    "total_bytes": 0,
+    "total_packets": 0
+}

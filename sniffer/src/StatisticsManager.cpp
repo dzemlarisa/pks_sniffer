@@ -27,6 +27,10 @@ void StatisticsManager::updateIpStats(const std::string& srcIp, const std::strin
 void StatisticsManager::updatePortStats(const std::string& ip, const std::string& portKey, int packetSize) {
     ipPortDetails[ip][portKey].packets++;
     ipPortDetails[ip][portKey].bytes += packetSize;
+
+    ipPackets[ip]++;
+    ipBytes[ip] += packetSize;
+
 }
 
 void StatisticsManager::updatePortStatsWithPorts(const std::string& srcIp, const std::string& dstIp, 

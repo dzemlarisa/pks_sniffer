@@ -17,6 +17,7 @@ public:
     ~TrafficCapturer();
     
     void startCapture();
+    void stopCapture();
 
 private:
     static void packetHandlerWrapper(u_char* userData, const struct pcap_pkthdr* pkthdr, 

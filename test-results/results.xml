@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="3"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="44"
+	timestamp="2026-05-17T10:56:51"
+	>
+	<testcase name="StatisticsManagerTests" classname="StatisticsManagerTests" time="0.163124" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 7 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 7 tests from StatisticsManagerTest
+[ RUN      ] StatisticsManagerTest.BasicDebugTest
+=== Test Setup ===
+Test file path: /front/statistics.txt
+Target directory: /front
+✓ Directory is writable
+=== Basic Debug Test ===
+JSON after protocol update:
+{
+    "protocols": {
+        "TCP": {
+            "bytes": 300,
+            "packets": 2
+        }
+    },
+    "start_time": 1779015411,
+    "timestamp": 1779015411,
+    "top_ips": {},
+    "total_bytes": 300,
+    "total_packets": 2
+}
+JSON after IP update:
+{
+    "protocols": {
+        "TCP": {
+            "bytes": 300,
+            "packets": 2
+        }
+    },
+    "start_time": 1779015411,
+    "timestamp": 1779015411,
+    "top_ips": {
+        "192.168.1.1": {
+            "bytes": 150,
+            "packets": 1,
+            "ports": {}
+        },
+        "192.168.1.2": {
+            "bytes": 150,
+            "packets"...
+The rest of the test output was removed since it exceeds the threshold of 1024 bytes.
+</system-out>
+	</testcase>
+	<testcase name="PacketAnalyzerTests" classname="PacketAnalyzerTests" time="0.0358829" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 5 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 5 tests from PacketAnalyzerTest
+[ RUN      ] PacketAnalyzerTest.AnalyzeEthernetPacket
+[       OK ] PacketAnalyzerTest.AnalyzeEthernetPacket (2 ms)
+[ RUN      ] PacketAnalyzerTest.AnalyzeSLLPacket
+[       OK ] PacketAnalyzerTest.AnalyzeSLLPacket (0 ms)
+[ RUN      ] PacketAnalyzerTest.AnalyzeInvalidPacket
+[       OK ] PacketAnalyzerTest.AnalyzeInvalidPacket (0 ms)
+[ RUN      ] PacketAnalyzerTest.FindIPHeaderOffset
+[       OK ] PacketAnalyzerTest.FindIPHeaderOffset (0 ms)
+[ RUN      ] PacketAnalyzerTest.AnalyzeEmptyPacket
+[       OK ] PacketAnalyzerTest.AnalyzeEmptyPacket (0 ms)
+[----------] 5 tests from PacketAnalyzerTest (2 ms total)
+
+[----------] Global test environment tear-down
+[==========] 5 tests from 1 test suite ran. (2 ms total)
+[  PASSED  ] 5 tests.
+</system-out>
+	</testcase>
+	<testcase name="IntegrationTests" classname="IntegrationTests" time="43.9502" status="run">
+		<system-out>Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 5 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 5 tests from IntegrationTest
+[ RUN      ] IntegrationTest.PacketSequence
+[       OK ] IntegrationTest.PacketSequence (504 ms)
+[ RUN      ] IntegrationTest.SaveAndLoadStats
+=== Full file content ===
+{
+    "protocols": {
+        "TCP": {
+            "bytes": 1000,
+            "packets": 1
+        },
+        "UDP": {
+            "bytes": 500,
+            "packets": 1
+        }
+    },
+    "start_time": 1779015412,
+    "timestamp": 1779015412,
+    "top_ips": {
+        "10.0.0.1": {
+            "bytes": 100,
+            "packets": 1,
+            "ports": {}
+        },
+        "10.0.0.2": {
+            "bytes": 100,
+            "packets": 1,
+            "ports": {}
+        }
+    },
+    "total_bytes": 1500,
+    "total_packets": 2
+}
+
+Has 10.0.0.1: 1
+Has TCP: 1
+Has UDP: 1
+[       OK ] IntegrationTest.SaveAndLoadStats (36 ms)
+[ RUN      ] IntegrationTest.HighLoadTes...
+The rest of the test output was removed since it exceeds the threshold of 1024 bytes.
+</system-out>
+	</testcase>
+</testsuite>

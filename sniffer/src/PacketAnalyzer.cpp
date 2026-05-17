@@ -6,14 +6,13 @@
 #include <cstring>
 
 int PacketAnalyzer::findIPHeaderOffset(const u_char* packet) {
-    if (packet[14] == 0x45)      return 14; // Ethernet
-    else if (packet[16] == 0x45) return 16; // SLL (any)
-    else if (packet[20] == 0x45) return 20; // SLL2 (any в новом Docker)
+    if (packet[14] == 0x45)      return 14; 
+    else if (packet[16] == 0x45) return 16; 
+    else if (packet[20] == 0x45) return 20;
     return -1;
 }
 
-void PacketAnalyzer::extractPorts(int protocol, const u_char* packet, int offset, 
-                                 int ipHeaderLen, int& srcPort, int& dstPort) {
+void PacketAnalyzer::extractPorts(int protocol, const u_char* packet, int offset, int ipHeaderLen, int& srcPort, int& dstPort) {
     if (protocol == IPPROTO_TCP) {
         struct tcphdr* tcp = (struct tcphdr*)(packet + offset + ipHeaderLen);
         srcPort = ntohs(tcp->source);

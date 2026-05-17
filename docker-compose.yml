@@ -44,7 +44,95 @@ services:
     volumes:
       - ./front:/front
     command: /bin/bash -c "cd /app/build && ./network_analyzer any && cp /front/statistics.txt /front/statistics.txt || true"
-    restart: unless-stopped
+
+  test:
+    build:
+      context: .
+      dockerfile: Dockerfile.test      
+    container_name: sniffer-tests
+    network_mode: "host"
+    privileged: true
+    volumes:
+      - .:/app                        
+      - ./test-stats:/front
+      - ./test-results:/results
+    command: >
+      bash -c "
+        cd /app &&
+        rm -rf build && mkdir build && cd build &&
+        cmake .. -DBUILD_TESTS=ON &&
+        make &&
+        ctest --output-on-failure --output-junit /results/results.xml
+      "
+    profiles:
+      - test
+
+  scenarios-base:
+    build:
+      context: .
+      dockerfile: Dockerfile.scenarios
+    profiles:
+      - dont-start
+
+
+  scenario1:
+    extends: scenarios-base
+    container_name: scenario1-start-stop
+    network_mode: "host"
+    privileged: true
+    volumes:
+      - .:/app
+      - ./test-stats:/front
+    command: >
+      bash -c "
+        cd /app &&
+        rm -rf build_scenarios && mkdir build_scenarios && cd build_scenarios &&
+        cmake .. &&
+        make scenario1_start_stop &&
+        ./scenario1_start_stop
+      "
+    profiles:
+      - scenarios
+
+
+  scenario2:
+    extends: scenarios-base
+    container_name: scenario2-capture
+    network_mode: "host"
+    privileged: true
+    volumes:
+      - .:/app
+      - ./test-stats:/front
+    command: >
+      bash -c "
+        cd /app &&
+        rm -rf build_scenarios && mkdir build_scenarios && cd build_scenarios &&
+        cmake .. &&
+        make scenario2_capture_traffic &&
+        ./scenario2_capture_traffic
+      "
+    profiles:
+      - scenarios
+  
+  scenario3:
+    extends: scenarios-base
+    container_name: scenario3-stats
+    network_mode: "host"
+    privileged: true
+    volumes:
+      - .:/app
+      - ./test-stats:/front
+    command: >
+      bash -c "
+        cd /app &&
+        rm -rf build_scenarios && mkdir build_scenarios && cd build_scenarios &&
+        cmake .. &&
+        make scenario3_statistics &&
+        ./scenario3_statistics
+      "
+    profiles:
+      - scenarios
+
 
 networks:
   sniffer-net:
@@ -52,3 +140,4 @@ networks:
     ipam:
       config:
         - subnet: 172.19.0.0/24
+  

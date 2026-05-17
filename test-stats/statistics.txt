@@ -1,0 +1,21 @@
+{
+    "protocols": {
+        "ICMP": {
+            "bytes": 30,
+            "packets": 1
+        },
+        "TCP": {
+            "bytes": 300,
+            "packets": 2
+        },
+        "UDP": {
+            "bytes": 50,
+            "packets": 1
+        }
+    },
+    "start_time": 1779015456,
+    "timestamp": 1779015456,
+    "top_ips": {},
+    "total_bytes": 380,
+    "total_packets": 4
+}
